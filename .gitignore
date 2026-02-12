@@ -1,0 +1,20 @@
+# Database configuration (contains credentials)
+includes/config.php
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.sublime-*
+*.swp
+*.swo
+
+# Uploaded images (keep folder but not files)
+assets/uploads/*
+!assets/uploads/.gitkeep
+
+# Logs and temp files
+*.log
+tmp/
