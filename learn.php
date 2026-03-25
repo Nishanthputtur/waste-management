@@ -1,21 +1,20 @@
 <?php include 'includes/header.php'; ?>
 
 <!-- ===== ANIMATED BACKGROUND PARTICLES ===== -->
-<div class="particle" style="left: 2%; animation-duration: 22s; animation-delay: 0s;">♻️</div>
-<div class="particle" style="left: 8%; animation-duration: 28s; animation-delay: 3s;">🌿</div>
-<div class="particle" style="left: 15%; animation-duration: 25s; animation-delay: 1s;">🗑️</div>
-<div class="particle" style="left: 22%; animation-duration: 32s; animation-delay: 7s;">♻️</div>
-<div class="particle" style="left: 30%; animation-duration: 24s; animation-delay: 2s;">🌍</div>
-<div class="particle" style="left: 38%; animation-duration: 29s; animation-delay: 5s;">♻️</div>
-<div class="particle" style="left: 45%; animation-duration: 26s; animation-delay: 8s;">🍃</div>
-<div class="particle" style="left: 52%; animation-duration: 31s; animation-delay: 4s;">💚</div>
-<div class="particle" style="left: 60%; animation-duration: 23s; animation-delay: 9s;">🌱</div>
-<div class="particle" style="left: 68%; animation-duration: 27s; animation-delay: 2s;">♻️</div>
-<div class="particle" style="left: 75%; animation-duration: 33s; animation-delay: 6s;">🗑️</div>
-<div class="particle" style="left: 82%; animation-duration: 24s; animation-delay: 1s;">🌿</div>
-<div class="particle" style="left: 90%; animation-duration: 30s; animation-delay: 5s;">♻️</div>
-<div class="particle" style="left: 96%; animation-duration: 26s; animation-delay: 3s;">💚</div>
+<?php
+// Animated background particles with random negative delays
+$symbols = ['♻️', '🌿', '🗑️', '🌍', '🍃', '💚', '🌱'];
+$leftPositions = [2, 8, 15, 22, 30, 38, 45, 52, 60, 68, 75, 82, 90, 96];
+$durations = [22, 28, 25, 32, 24, 29, 26, 31, 23, 27, 33, 24, 30, 26];
 
+foreach ($leftPositions as $i => $left) {
+    $symbol = $symbols[array_rand($symbols)];
+    $duration = $durations[$i];
+    // Random negative delay between -$duration and 0 seconds
+    $delay = -mt_rand(0, $duration);
+    echo "<div class='particle' style='left: {$left}%; animation-duration: {$duration}s; animation-delay: {$delay}s;'>{$symbol}</div>\n";
+}
+?>
 <!-- ===== HERO SECTION ===== -->
 <section class="text-center mb-12 animate-fadeInUp">
     <span class="inline-block bg-primary/10 text-primary-dark px-4 py-1 rounded-full text-sm font-semibold uppercase tracking-wide mb-4">

@@ -10,9 +10,9 @@ $user = $stmt->fetch(PDO::FETCH_ASSOC);
 $today = date('Y-m-d');
 $dailyLimitReached = ($user['last_played_date'] === $today && $user['daily_score'] >= 10000);
 
-// ----- 100 WASTE ITEMS -----
+// ----- 100 WASTE ITEMS (same as before) -----
 $wasteItems = [
-    // Plastic (20 items)
+    // Plastic (20)
     ['type' => 'plastic', 'emoji' => '🥤', 'label' => 'Plastic Bottle'],
     ['type' => 'plastic', 'emoji' => '🧴', 'label' => 'Shampoo Bottle'],
     ['type' => 'plastic', 'emoji' => '🥛', 'label' => 'Milk Jug'],
@@ -33,8 +33,7 @@ $wasteItems = [
     ['type' => 'plastic', 'emoji' => '🧂', 'label' => 'Salt Shaker'],
     ['type' => 'plastic', 'emoji' => '☕', 'label' => 'Coffee Lid'],
     ['type' => 'plastic', 'emoji' => '🍶', 'label' => 'Soy Sauce Bottle'],
-    
-    // Paper (20 items)
+    // Paper (20)
     ['type' => 'paper', 'emoji' => '📄', 'label' => 'Newspaper'],
     ['type' => 'paper', 'emoji' => '📦', 'label' => 'Cardboard Box'],
     ['type' => 'paper', 'emoji' => '📚', 'label' => 'Books'],
@@ -55,8 +54,7 @@ $wasteItems = [
     ['type' => 'paper', 'emoji' => '📊', 'label' => 'Chart'],
     ['type' => 'paper', 'emoji' => '📈', 'label' => 'Graph'],
     ['type' => 'paper', 'emoji' => '🖼️', 'label' => 'Poster'],
-    
-    // Glass (20 items)
+    // Glass (20)
     ['type' => 'glass', 'emoji' => '🍾', 'label' => 'Glass Bottle'],
     ['type' => 'glass', 'emoji' => '🥃', 'label' => 'Glass Cup'],
     ['type' => 'glass', 'emoji' => '🍷', 'label' => 'Wine Glass'],
@@ -77,30 +75,28 @@ $wasteItems = [
     ['type' => 'glass', 'emoji' => '☕', 'label' => 'Glass Coffee Mug'],
     ['type' => 'glass', 'emoji' => '🍹', 'label' => 'Tropical Drink'],
     ['type' => 'glass', 'emoji' => '🧴', 'label' => 'Glass Jar'],
-    
-    // Organic (20 items)
+    // Organic (20)
     ['type' => 'organic', 'emoji' => '🍌', 'label' => 'Banana Peel'],
     ['type' => 'organic', 'emoji' => '🍎', 'label' => 'Apple Core'],
-    ['type' => 'organic', 'emoji' => '🥕', 'label' => 'Carrot Top'],
-    ['type' => 'organic', 'emoji' => '🥬', 'label' => 'Lettuce'],
-    ['type' => 'organic', 'emoji' => '🍂', 'label' => 'Fallen Leaves'],
-    ['type' => 'organic', 'emoji' => '🌿', 'label' => 'Grass Clippings'],
-    ['type' => 'organic', 'emoji' => '🥚', 'label' => 'Eggshells'],
-    ['type' => 'organic', 'emoji' => '☕', 'label' => 'Coffee Grounds'],
-    ['type' => 'organic', 'emoji' => '🍵', 'label' => 'Tea Bag'],
-    ['type' => 'organic', 'emoji' => '🥑', 'label' => 'Avocado Pit'],
     ['type' => 'organic', 'emoji' => '🍊', 'label' => 'Orange Peel'],
     ['type' => 'organic', 'emoji' => '🍋', 'label' => 'Lemon Rind'],
     ['type' => 'organic', 'emoji' => '🍉', 'label' => 'Watermelon Rind'],
-    ['type' => 'organic', 'emoji' => '🌽', 'label' => 'Corn Cob'],
-    ['type' => 'organic', 'emoji' => '🥜', 'label' => 'Peanut Shells'],
-    ['type' => 'organic', 'emoji' => '🌰', 'label' => 'Acorns'],
-    ['type' => 'organic', 'emoji' => '🍄', 'label' => 'Mushroom'],
-    ['type' => 'organic', 'emoji' => '🌻', 'label' => 'Sunflower Stalk'],
-    ['type' => 'organic', 'emoji' => '🎃', 'label' => 'Pumpkin'],
+    ['type' => 'organic', 'emoji' => '🍇', 'label' => 'Grape Stems'],
+    ['type' => 'organic', 'emoji' => '🍓', 'label' => 'Strawberry Top'],
+    ['type' => 'organic', 'emoji' => '🥝', 'label' => 'Kiwi Peel'],
+    ['type' => 'organic', 'emoji' => '🥑', 'label' => 'Avocado Pit'],
+    ['type' => 'organic', 'emoji' => '🥕', 'label' => 'Carrot Top'],
     ['type' => 'organic', 'emoji' => '🥔', 'label' => 'Potato Peel'],
-    
-    // Metal (20 items)
+    ['type' => 'organic', 'emoji' => '🥬', 'label' => 'Lettuce'],
+    ['type' => 'organic', 'emoji' => '🥦', 'label' => 'Broccoli Stalk'],
+    ['type' => 'organic', 'emoji' => '🌽', 'label' => 'Corn Cob'],
+    ['type' => 'organic', 'emoji' => '🥚', 'label' => 'Eggshells'],
+    ['type' => 'organic', 'emoji' => '☕', 'label' => 'Coffee Grounds'],
+    ['type' => 'organic', 'emoji' => '🍵', 'label' => 'Tea Bag'],
+    ['type' => 'organic', 'emoji' => '🥜', 'label' => 'Peanut Shells'],
+    ['type' => 'organic', 'emoji' => '🌰', 'label' => 'Acorn'],
+    ['type' => 'organic', 'emoji' => '🍂', 'label' => 'Fallen Leaf'],
+    // Metal (20)
     ['type' => 'metal', 'emoji' => '🥫', 'label' => 'Aluminum Can'],
     ['type' => 'metal', 'emoji' => '🥄', 'label' => 'Spoon'],
     ['type' => 'metal', 'emoji' => '🍴', 'label' => 'Fork'],
@@ -125,7 +121,8 @@ $wasteItems = [
 ?>
 <?php include '../includes/header.php'; ?>
 
-<!-- Confetti Canvas -->
+
+
 <canvas id="confetti-canvas" style="display: none;"></canvas>
 
 <h1 style="text-align: center; color: var(--primary-dark); margin-bottom: 0.5rem;">
@@ -138,10 +135,9 @@ $wasteItems = [
 <?php if ($dailyLimitReached): ?>
     <div class="glass-card" style="background: #ffccbc; text-align: center; max-width: 600px; margin: 0 auto;">
         <h3>⚠️ Daily Limit Reached</h3>
-        <p style="font-size: 1.2rem;">You've earned 10000 points today. Come back tomorrow for more!</p>
+        <p style="font-size: 1.2rem;">You've earned 10000 points today. Come back tomorrow!</p>
     </div>
 <?php else: ?>
-    <!-- Score & Controls -->
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 1.5rem;">
         <div class="score-badge">
             🏆 Score: <span id="current-score">0</span> / 5
@@ -151,61 +147,37 @@ $wasteItems = [
         </div>
     </div>
 
-    <!-- Main Game Area (CSS Grid) -->
     <div class="game-container">
-        <!-- Waste Items Column -->
         <div id="waste-items" class="glass-card">
             <h3 style="display: flex; align-items: center; gap: 0.8rem;">
                 <span style="font-size: 2rem;">📦</span> Waste Items
             </h3>
-            <!-- Waste grid – initially empty, populated by JavaScript -->
             <div class="waste-grid" id="waste-grid"></div>
         </div>
 
-        <!-- Bins Column (unchanged) -->
         <div id="bins" class="glass-card">
             <h3 style="display: flex; align-items: center; gap: 0.8rem;">
                 <span style="font-size: 2rem;">🗑️</span> Recycling Bins
             </h3>
             <div class="bin-grid">
-                <div class="bin-item" data-accept="plastic">
-                    <span class="bin-emoji">♻️</span>
-                    <span class="bin-label">Plastic</span>
-                </div>
-                <div class="bin-item" data-accept="paper">
-                    <span class="bin-emoji">📦</span>
-                    <span class="bin-label">Paper</span>
-                </div>
-                <div class="bin-item" data-accept="glass">
-                    <span class="bin-emoji">🍶</span>
-                    <span class="bin-label">Glass</span>
-                </div>
-                <div class="bin-item" data-accept="organic">
-                    <span class="bin-emoji">🌱</span>
-                    <span class="bin-label">Organic</span>
-                </div>
-                <div class="bin-item" data-accept="metal">
-                    <span class="bin-emoji">🔩</span>
-                    <span class="bin-label">Metal</span>
-                </div>
+                <div class="bin-item" data-accept="plastic"><span class="bin-emoji">♻️</span><span class="bin-label">Plastic</span></div>
+                <div class="bin-item" data-accept="paper"><span class="bin-emoji">📦</span><span class="bin-label">Paper</span></div>
+                <div class="bin-item" data-accept="glass"><span class="bin-emoji">🍶</span><span class="bin-label">Glass</span></div>
+                <div class="bin-item" data-accept="organic"><span class="bin-emoji">🌱</span><span class="bin-label">Organic</span></div>
+                <div class="bin-item" data-accept="metal"><span class="bin-emoji">🔩</span><span class="bin-label">Metal</span></div>
             </div>
         </div>
     </div>
 
-    <!-- Submit & Message -->
-    <div style="text-align: center; margin: 2.5rem 0;">
-        <button id="submit-score" class="btn btn-large btn-pulse">🏆 Submit Score</button>
-        <div id="score-message" style="margin-top: 1.2rem; min-height: 50px; font-size: 1.2rem;"></div>
+    <div style="text-align: center; margin: 1.5rem 0;">
+        <div id="score-message" style="min-height: 50px; font-size: 1.2rem;"></div>
     </div>
 <?php endif; ?>
 
 <script>
-    // Pass PHP variables to JavaScript
     window.userId = <?= $userId ?>;
     window.dailyLimitReached = <?= $dailyLimitReached ? 'true' : 'false' ?>;
     window.BASE_URL = '<?= BASE_URL ?>';
-    
-    // The complete pool of 100 waste items
     window.wasteItems = <?= json_encode($wasteItems) ?>;
 </script>
 <script src="<?= BASE_URL ?>assets/js/dragdrop.js"></script>

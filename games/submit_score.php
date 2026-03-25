@@ -2,13 +2,20 @@
 require_once '../includes/config.php';
 require_once '../includes/auth.php';
 
+// Enable error reporting for debugging (remove in production)
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
+header('Content-Type: application/json');
+
 if (!isLoggedIn()) {
     echo json_encode(['success' => false, 'message' => 'Not authenticated']);
     exit;
 }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    echo json_encode(['success' => false, 'message' => 'Invalid method']);
+    echo json_encode(['success' => false, 'message' => 'Invalid request method']);
     exit;
 }
 
@@ -21,10 +28,31 @@ if ($score <= 0) {
     exit;
 }
 
+// Load allowed games from config (if exists) or use hardcoded fallback
+$games_config_path = __DIR__ . '/../includes/games_config.php';
+if (file_exists($games_config_path)) {
+    $games_config = include $games_config_path;
+    $allowed_games = array_keys($games_config);
+} else {
+    // Fallback for backward compatibility
+    $allowed_games = ['segregation', 'quiz', 'falling'];
+}
+
+if (!in_array($game, $allowed_games)) {
+    echo json_encode(['success' => false, 'message' => 'Invalid game type']);
+    exit;
+}
+
 // Get current user data
 $stmt = $pdo->prepare("SELECT daily_score, last_played_date, monthly_score, total_score FROM users WHERE id = ?");
 $stmt->execute([$userId]);
 $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+if (!$user) {
+    echo json_encode(['success' => false, 'message' => 'User not found']);
+    exit;
+}
+
 $today = date('Y-m-d');
 
 // Reset daily score if new day
@@ -36,7 +64,7 @@ if ($user['last_played_date'] !== $today) {
     $lastPlayed = $user['last_played_date'];
 }
 
-// Check daily limit
+// Check daily limit (10000)
 if ($dailyScore + $score > 10000) {
     echo json_encode(['success' => false, 'message' => 'Daily limit reached (max 10000 points)']);
     exit;
